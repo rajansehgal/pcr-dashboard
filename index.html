@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="300" />
+  <title>PCR Live Command Center — NIFTY &amp; SENSEX</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+    .wrap { max-width: 1400px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .title-block h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-block .sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(56, 189, 248, 0.14); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tab-btn { padding: 10px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: all 0.15s; }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .kpi .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 6px; }
+    .kpi .meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .sig { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-top: 4px; }
+    .sig-buy { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+    .sig-sell { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+    .sig-neutral { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; }
+    .tables { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .tbl-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--panel-2); color: #cbd5e1; font-weight: 600; text-align: right; }
+    th:first-child, td:first-child { text-align: center; }
+    tr.atm-row { background: rgba(56, 189, 248, 0.18) !important; font-weight: 700; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .empty { padding: 40px; text-align: center; color: var(--muted); }
+    @media (max-width: 640px) { .charts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title-block">
+        <h1>PCR Command Center</h1>
+        <div class="sub">Last Updated: 15 Dec 2026, 10:26 IST &bull; Auto-refreshes every 5 min</div>
+      </div>
+      <div class="pill">🔥 NIFTY Trading Day Focus (Tuesday)</div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const STORE = {"date": "2026-12-15", "updated_at": "2026-12-15T10:25:23.837045+05:30", "indices": {"NIFTY": {"latest": {"index": "NIFTY", "timestamp": "2026-12-15T10:25:23.837045+05:30", "time_str": "10:25", "spot_price": 25859.85, "atm_strike": 25850, "ce_total_oi": 276284905, "pe_total_oi": 156820170, "total_oi_pcr": 0.57, "ce_chg_oi": 160163380, "pe_chg_oi": 69101890, "diff_chg_oi": -91061490, "chg_oi_pcr": 0.43, "signal": "STRONG SELL", "regime": "Active OI Buildup", "max_pain": 25850.0, "support_strike": 25800.0, "resistance_strike": 26000.0, "max_ce_chg_strike": 26000.0, "max_pe_chg_strike": 25800.0, "atm_straddle": 121.65, "atm_ce_iv": 11.72, "atm_pe_iv": 11.67, "strikes": [{"strike": 26450.0, "ce_ltp": 1.55, "ce_oi": 8068645, "ce_chg_oi": 2898480, "ce_oi_pct": 56.06, "ce_iv": 19.7, "ce_vol": 1022153, "pe_ltp": 600.0, "pe_oi": 49465, "pe_chg_oi": -2795, "pe_oi_pct": -5.35, "pe_iv": 26.89, "pe_vol": 1249}, {"strike": 26400.0, "ce_ltp": 1.7, "ce_oi": 14775280, "ce_chg_oi": 4612595, "ce_oi_pct": 45.39, "ce_iv": 18.41, "ce_vol": 1793763, "pe_ltp": 552.4, "pe_oi": 87620, "pe_chg_oi": -3380, "pe_oi_pct": -3.71, "pe_iv": 21.97, "pe_vol": 3844}, {"strike": 26350.0, "ce_ltp": 1.85, "ce_oi": 8857290, "ce_chg_oi": 3737955, "ce_oi_pct": 73.02, "ce_iv": 17.35, "ce_vol": 1494631, "pe_ltp": 493.3, "pe_oi": 60515, "pe_chg_oi": 3510, "pe_oi_pct": 6.16, "pe_iv": 23.03, "pe_vol": 4278}, {"strike": 26300.0, "ce_ltp": 2.2, "ce_oi": 16325725, "ce_chg_oi": 4253470, "ce_oi_pct": 35.23, "ce_iv": 16.36, "ce_vol": 2554718, "pe_ltp": 442.05, "pe_oi": 225940, "pe_chg_oi": 23400, "pe_oi_pct": 11.55, "pe_iv": 18.73, "pe_vol": 24104}, {"strike": 26250.0, "ce_ltp": 2.7, "ce_oi": 11530805, "ce_chg_oi": 4175600, "ce_oi_pct": 56.77, "ce_iv": 15.34, "ce_vol": 2038182, "pe_ltp": 403.0, "pe_oi": 163475, "pe_chg_oi": 50635, "pe_oi_pct": 44.87, "pe_iv": 19.31, "pe_vol": 24914}, {"strike": 26200.0, "ce_ltp": 3.6, "ce_oi": 21139755, "ce_chg_oi": 10318425, "ce_oi_pct": 95.35, "ce_iv": 14.58, "ce_vol": 3113250, "pe_ltp": 353.0, "pe_oi": 928070, "pe_chg_oi": 392795, "pe_oi_pct": 73.38, "pe_iv": 15.53, "pe_vol": 183975}, {"strike": 26150.0, "ce_ltp": 4.8, "ce_oi": 16370315, "ce_chg_oi": 10881585, "ce_oi_pct": 198.25, "ce_iv": 13.78, "ce_vol": 2451706, "pe_ltp": 304.5, "pe_oi": 624455, "pe_chg_oi": 310765, "pe_oi_pct": 99.07, "pe_iv": 14.65, "pe_vol": 233146}, {"strike": 26100.0, "ce_ltp": 7.5, "ce_oi": 28042560, "ce_chg_oi": 18047835, "ce_oi_pct": 180.57, "ce_iv": 13.31, "ce_vol": 3859009, "pe_ltp": 256.55, "pe_oi": 1503970, "pe_chg_oi": 459745, "pe_oi_pct": 44.03, "pe_iv": 13.64, "pe_vol": 739499}, {"strike": 26050.0, "ce_ltp": 11.45, "ce_oi": 22648015, "ce_chg_oi": 16092050, "ce_oi_pct": 245.46, "ce_iv": 12.88, "ce_vol": 3398520, "pe_ltp": 211.85, "pe_oi": 1855685, "pe_chg_oi": 1014845, "pe_oi_pct": 120.69, "pe_iv": 13.03, "pe_vol": 1201876}, {"strike": 26000.0, "ce_ltp": 18.15, "ce_oi": 56984785, "ce_chg_oi": 37752260, "ce_oi_pct": 196.29, "ce_iv": 12.55, "ce_vol": 6164855, "pe_ltp": 168.75, "pe_oi": 6248710, "pe_chg_oi": 2139345, "pe_oi_pct": 52.06, "pe_iv": 12.76, "pe_vol": 3627499}, {"strike": 25950.0, "ce_ltp": 26.7, "ce_oi": 25272845, "ce_chg_oi": 17275830, "ce_oi_pct": 216.03, "ce_iv": 12.05, "ce_vol": 3136616, "pe_ltp": 127.0, "pe_oi": 5900180, "pe_chg_oi": 3312790, "pe_oi_pct": 128.04, "pe_iv": 12.29, "pe_vol": 3079487}, {"strike": 25900.0, "ce_ltp": 40.85, "ce_oi": 31047055, "ce_chg_oi": 19472830, "ce_oi_pct": 168.24, "ce_iv": 11.76, "ce_vol": 3983563, "pe_ltp": 91.1, "pe_oi": 13424450, "pe_chg_oi": 6562920, "pe_oi_pct": 95.65, "pe_iv": 11.99, "pe_vol": 5150023}, {"strike": 25850.0, "ce_ltp": 60.8, "ce_oi": 15221830, "ce_chg_oi": 10644465, "ce_oi_pct": 232.55, "ce_iv": 11.72, "ce_vol": 2067549, "pe_ltp": 60.85, "pe_oi": 14701635, "pe_chg_oi": 10672025, "pe_oi_pct": 264.84, "pe_iv": 11.67, "pe_vol": 4058845}, {"strike": 25800.0, "ce_ltp": 89.25, "ce_oi": 10583885, "ce_chg_oi": 5597475, "ce_oi_pct": 112.25, "ce_iv": 11.6, "ce_vol": 1562097, "pe_ltp": 38.35, "pe_oi": 22882405, "pe_chg_oi": 13886210, "pe_oi_pct": 154.36, "pe_iv": 11.79, "pe_vol": 5233746}, {"strike": 25750.0, "ce_ltp": 123.9, "ce_oi": 2731690, "ce_chg_oi": 1218620, "ce_oi_pct": 80.54, "ce_iv": 11.81, "ce_vol": 349026, "pe_ltp": 22.85, "pe_oi": 12468560, "pe_chg_oi": 7157605, "pe_oi_pct": 134.77, "pe_iv": 11.74, "pe_vol": 3236647}, {"strike": 25700.0, "ce_ltp": 163.4, "ce_oi": 2801565, "ce_chg_oi": 816595, "ce_oi_pct": 41.14, "ce_iv": 12.14, "ce_vol": 300818, "pe_ltp": 13.1, "pe_oi": 18855200, "pe_chg_oi": 10389730, "pe_oi_pct": 122.73, "pe_iv": 11.94, "pe_vol": 3949094}, {"strike": 25650.0, "ce_ltp": 207.0, "ce_oi": 925470, "ce_chg_oi": 134615, "ce_oi_pct": 17.02, "ce_iv": 12.16, "ce_vol": 50594, "pe_ltp": 7.45, "pe_oi": 11140415, "pe_chg_oi": 5927090, "pe_oi_pct": 113.69, "pe_iv": 12.29, "pe_vol": 2467110}, {"strike": 25600.0, "ce_ltp": 254.85, "ce_oi": 1291810, "ce_chg_oi": 357890, "ce_oi_pct": 38.32, "ce_iv": 13.15, "ce_vol": 64869, "pe_ltp": 4.35, "pe_oi": 16037905, "pe_chg_oi": 6687720, "pe_oi_pct": 71.53, "pe_iv": 12.8, "pe_vol": 3155865}, {"strike": 25550.0, "ce_ltp": 301.85, "ce_oi": 199745, "ce_chg_oi": 7865, "ce_oi_pct": 4.1, "ce_iv": 14.56, "ce_vol": 9410, "pe_ltp": 2.7, "pe_oi": 9239685, "pe_chg_oi": 3267485, "pe_oi_pct": 54.71, "pe_iv": 13.44, "pe_vol": 2090031}, {"strike": 25500.0, "ce_ltp": 351.3, "ce_oi": 429910, "ce_chg_oi": -13585, "ce_oi_pct": -3.06, "ce_iv": 15.58, "ce_vol": 26176, "pe_ltp": 1.95, "pe_oi": 16646435, "pe_chg_oi": 2880215, "pe_oi_pct": 20.92, "pe_iv": 14.41, "pe_vol": 2966707}, {"strike": 25450.0, "ce_ltp": 411.5, "ce_oi": 139880, "ce_chg_oi": 7280, "ce_oi_pct": 5.49, "ce_iv": 0.0, "ce_vol": 1987, "pe_ltp": 1.4, "pe_oi": 6325280, "pe_chg_oi": 1713400, "pe_oi_pct": 37.15, "pe_iv": 15.22, "pe_vol": 1472635}, {"strike": 25400.0, "ce_ltp": 450.7, "ce_oi": 117585, "ce_chg_oi": -5330, "ce_oi_pct": -4.34, "ce_iv": 0.0, "ce_vol": 4288, "pe_ltp": 1.15, "pe_oi": 11315785, "pe_chg_oi": 3277430, "pe_oi_pct": 40.77, "pe_iv": 16.08, "pe_vol": 1646222}, {"strike": 25350.0, "ce_ltp": 510.25, "ce_oi": 31590, "ce_chg_oi": -325, "ce_oi_pct": -1.02, "ce_iv": 0.0, "ce_vol": 369, "pe_ltp": 0.95, "pe_oi": 4071015, "pe_chg_oi": 567905, "pe_oi_pct": 16.21, "pe_iv": 17.19, "pe_vol": 897356}, {"strike": 25300.0, "ce_ltp": 559.9, "ce_oi": 73060, "ce_chg_oi": -4355, "ce_oi_pct": -5.63, "ce_iv": 0.0, "ce_vol": 951, "pe_ltp": 0.85, "pe_oi": 8866390, "pe_chg_oi": 1796015, "pe_oi_pct": 25.4, "pe_iv": 18.49, "pe_vol": 1164344}, {"strike": 25250.0, "ce_ltp": 618.0, "ce_oi": 18720, "ce_chg_oi": -1495, "ce_oi_pct": -7.4, "ce_iv": 0.0, "ce_vol": 544, "pe_ltp": 0.8, "pe_oi": 4269460, "pe_chg_oi": 879060, "pe_oi_pct": 25.93, "pe_iv": 19.76, "pe_vol": 581530}]}, "history": [{"timestamp": "2026-12-15T10:25:23.837045+05:30", "time": "10:25", "spot_price": 25859.85, "atm_strike": 25850, "ce_chg_oi": 160163380, "pe_chg_oi": 69101890, "diff_chg_oi": -91061490, "chg_oi_pcr": 0.43, "total_oi_pcr": 0.57, "ce_total_oi": 276284905, "pe_total_oi": 156820170, "signal": "STRONG SELL", "regime": "Active OI Buildup", "max_pain": 25850.0, "support_strike": 25800.0, "resistance_strike": 26000.0, "atm_straddle": 121.65}]}}};
+    let activeIndex = "NIFTY";
+
+    function fmtNum(v) {
+      if (v === null || v === undefined || v === "") return "—";
+      return Number(v).toLocaleString("en-IN");
+    }
+    function fmtDec(v) {
+      if (v === null || v === undefined || v === "") return "—";
+      return Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function sigClass(sig) {
+      if (!sig) return "sig-neutral";
+      if (sig.includes("BUY")) return "sig-buy";
+      if (sig.includes("SELL")) return "sig-sell";
+      return "sig-neutral";
+    }
+
+    function renderTabs() {
+      const indices = Object.keys(STORE.indices || {});
+      const tabsEl = document.getElementById("tabs");
+      if (!indices.length) {
+        tabsEl.innerHTML = "";
+        return;
+      }
+      if (!indices.includes(activeIndex)) activeIndex = indices[0];
+      tabsEl.innerHTML = indices.map(idx => `
+        <button class="tab-btn ${idx === activeIndex ? 'active' : ''}" onclick="selectTab('${idx}')">
+          ${idx} ${idx === 'NIFTY' ? '(Tue)' : idx === 'SENSEX' ? '(Thu)' : ''}
+        </button>
+      `).join("");
+    }
+
+    function selectTab(idx) {
+      activeIndex = idx;
+      renderTabs();
+      renderIndex();
+    }
+
+    function renderIndex() {
+      const content = document.getElementById("content");
+      const bucket = (STORE.indices || {})[activeIndex];
+      if (!bucket || !bucket.latest) {
+        content.innerHTML = `<div class="card empty">No data recorded yet for ${activeIndex}. Run PCR tool during market hours to populate.</div>`;
+        return;
+      }
+      const lat = bucket.latest;
+      const hist = bucket.history || [];
+      const strikes = lat.strikes || [];
+
+      content.innerHTML = `
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">${activeIndex} Spot / ATM</div>
+            <div class="val">${fmtDec(lat.spot_price)}</div>
+            <div class="meta">ATM Strike: ${fmtNum(lat.atm_strike)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Chg-OI PCR &amp; Signal</div>
+            <div class="val">${fmtDec(lat.chg_oi_pcr)}</div>
+            <div><span class="sig ${sigClass(lat.signal)}">${lat.signal}</span></div>
+            <div class="meta">${lat.regime || ""}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Total-OI PCR</div>
+            <div class="val">${fmtDec(lat.total_oi_pcr)}</div>
+            <div class="meta">PE OI: ${fmtNum(lat.pe_total_oi)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Max Pain</div>
+            <div class="val">${fmtNum(lat.max_pain)}</div>
+            <div class="meta">Diff Chg OI: <span class="${lat.diff_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(lat.diff_chg_oi)}</span></div>
+          </div>
+          <div class="kpi">
+            <div class="label">Support / Resistance</div>
+            <div class="val"><span class="pos">${fmtNum(lat.support_strike)}</span> / <span class="neg">${fmtNum(lat.resistance_strike)}</span></div>
+            <div class="meta">Max PE OI / Max CE OI</div>
+          </div>
+          <div class="kpi">
+            <div class="label">ATM Straddle</div>
+            <div class="val">${fmtDec(lat.atm_straddle)}</div>
+            <div class="meta">CE IV: ${lat.atm_ce_iv ?? '—'}% &bull; PE IV: ${lat.atm_pe_iv ?? '—'}%</div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="card">
+            <h2>Intraday PCR vs Spot Price</h2>
+            <div id="chart-pcr" style="height:340px;"></div>
+          </div>
+          <div class="card">
+            <h2>Strike-wise Open Interest (CE vs PE)</h2>
+            <div id="chart-oi" style="height:340px;"></div>
+          </div>
+        </div>
+
+        <div class="tables">
+          <div class="card">
+            <h2>Intraday PCR History (${hist.length} snapshots)</h2>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th><th>CE Chg OI</th><th>PE Chg OI</th><th>Diff OI</th>
+                    <th>Chg-OI PCR</th><th>Total-OI PCR</th><th>Signal</th>
+                    <th>Spot</th><th>Max Pain</th><th>Support</th><th>Resistance</th><th>Straddle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${[...hist].reverse().map(h => `
+                    <tr>
+                      <td>${h.time}</td>
+                      <td>${fmtNum(h.ce_chg_oi)}</td>
+                      <td>${fmtNum(h.pe_chg_oi)}</td>
+                      <td class="${h.diff_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(h.diff_chg_oi)}</td>
+                      <td>${fmtDec(h.chg_oi_pcr)}</td>
+                      <td>${fmtDec(h.total_oi_pcr)}</td>
+                      <td><span class="sig ${sigClass(h.signal)}">${h.signal}</span></td>
+                      <td>${fmtDec(h.spot_price)}</td>
+                      <td>${fmtNum(h.max_pain)}</td>
+                      <td class="pos">${fmtNum(h.support_strike)}</td>
+                      <td class="neg">${fmtNum(h.resistance_strike)}</td>
+                      <td>${fmtDec(h.atm_straddle)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Option Chain OI Around ATM (${fmtNum(lat.atm_strike)})</h2>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Strike</th>
+                    <th>CE LTP</th><th>CE OI</th><th>CE Chg OI</th><th>CE OI %</th>
+                    <th>PE LTP</th><th>PE OI</th><th>PE Chg OI</th><th>PE OI %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${strikes.map(s => `
+                    <tr class="${s.strike === lat.atm_strike ? 'atm-row' : ''}">
+                      <td>${fmtNum(s.strike)}</td>
+                      <td>${fmtDec(s.ce_ltp)}</td>
+                      <td>${fmtNum(s.ce_oi)}</td>
+                      <td class="${s.ce_chg_oi >= 0 ? 'neg' : 'pos'}">${fmtNum(s.ce_chg_oi)}</td>
+                      <td>${fmtDec(s.ce_oi_pct)}%</td>
+                      <td>${fmtDec(s.pe_ltp)}</td>
+                      <td>${fmtNum(s.pe_oi)}</td>
+                      <td class="${s.pe_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(s.pe_chg_oi)}</td>
+                      <td>${fmtDec(s.pe_oi_pct)}%</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Plot 1: Intraday PCR vs Spot
+      const times = hist.map(h => h.time);
+      Plotly.newPlot("chart-pcr", [
+        { x: times, y: hist.map(h => h.chg_oi_pcr), name: "Chg-OI PCR", type: "scatter", mode: "lines+markers", line: { color: "#10b981", width: 2.5 } },
+        { x: times, y: hist.map(h => h.total_oi_pcr), name: "Total-OI PCR", type: "scatter", mode: "lines", line: { color: "#38bdf8", width: 2, dash: "dot" } },
+        { x: times, y: hist.map(h => h.spot_price), name: "Spot Price", yaxis: "y2", type: "scatter", mode: "lines+markers", line: { color: "#f59e0b", width: 2 } }
+      ], {
+        paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#cbd5e1", size: 11 },
+        margin: { t: 10, b: 36, l: 48, r: 58 },
+        legend: { orientation: "h", y: 1.12 },
+        xaxis: { gridcolor: "rgba(148,163,184,0.12)" },
+        yaxis: { title: "PCR", gridcolor: "rgba(148,163,184,0.12)" },
+        yaxis2: { title: "Spot", overlaying: "y", side: "right", showgrid: false }
+      }, { responsive: true, displayModeBar: false });
+
+      // Plot 2: Strike OI distribution (ascending strikes)
+      const asc = [...strikes].reverse();
+      Plotly.newPlot("chart-oi", [
+        { x: asc.map(s => s.strike), y: asc.map(s => s.ce_oi), name: "Call OI (Resistance)", type: "bar", marker: { color: "rgba(239, 68, 68, 0.8)" } },
+        { x: asc.map(s => s.strike), y: asc.map(s => s.pe_oi), name: "Put OI (Support)", type: "bar", marker: { color: "rgba(16, 185, 129, 0.8)" } }
+      ], {
+        barmode: "group",
+        paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#cbd5e1", size: 11 },
+        margin: { t: 10, b: 36, l: 55, r: 16 },
+        legend: { orientation: "h", y: 1.12 },
+        xaxis: { title: "Strike", gridcolor: "rgba(148,163,184,0.12)" },
+        yaxis: { title: "Open Interest", gridcolor: "rgba(148,163,184,0.12)" }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    renderTabs();
+    renderIndex();
+  </script>
+</body>
+</html>
