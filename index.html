@@ -11,50 +11,74 @@
       --bg: #0b1120;
       --panel: #111827;
       --panel-2: #1e293b;
-      --border: rgba(148, 163, 184, 0.16);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.16);
       --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.16);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
       --blue: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
-    .wrap { max-width: 1400px; margin: 0 auto; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px; }
+    .wrap { max-width: 1460px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .title-block h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
     .title-block .sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(56, 189, 248, 0.14); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
-    .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
     .tab-btn { padding: 10px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: all 0.15s; }
     .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .kpi .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 6px; }
-    .kpi .meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-    .sig { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-top: 4px; }
-    .sig-buy { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
-    .sig-sell { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
-    .sig-neutral { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
-    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; }
-    .tables { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .tbl-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { position: sticky; top: 0; background: var(--panel-2); color: #cbd5e1; font-weight: 600; text-align: right; }
-    th:first-child, td:first-child { text-align: center; }
-    tr.atm-row { background: rgba(56, 189, 248, 0.18) !important; font-weight: 700; }
+
+    /* Row 1: Summary KPIs */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .kpi .label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .val { font-size: 1.42rem; font-weight: 700; margin-top: 6px; }
+    .kpi .meta { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .legend-inline { font-size: 0.75rem; font-weight: 500; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+    /* Row 2: PCR History Table + PCR Trend Chart */
+    .pcr-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .pcr-grid .card { margin-bottom: 0; }
+    @media (max-width: 1024px) { .pcr-grid { grid-template-columns: 1fr; } }
+
+    /* Side-by-side Excel-style CE / PE tables */
+    .oi-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 980px) { .oi-split { grid-template-columns: 1fr; } }
+
+    .tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 7px 9px; text-align: center; border: 1px solid #334155; white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 2; font-weight: 700; color: #fff; }
+
+    /* Excel-exact palette classes */
+    .hdr-ce { background: #70AD47; }
+    .hdr-pe { background: #DE3E3E; }
+    .hdr-pcr { background: #70AD47; }
+    .cell-default { background: #ffffff; color: #0f172a; font-weight: 500; }
+    .cell-ce-strike { background: #C6E0B4; color: #0f172a; font-weight: 700; }
+    .cell-pe-strike { background: #FDA9A9; color: #0f172a; font-weight: 700; }
+    .cell-atm { background: #2E75A5 !important; color: #ffffff !important; font-weight: 700; }
+    .cell-max-ce-oi { background: #CC0000 !important; color: #ffffff !important; font-weight: 700; }
+    .cell-hi-ce-oi { background: #FFCCE5 !important; color: #0f172a !important; font-weight: 600; }
+    .cell-max-pe-oi { background: #006600 !important; color: #ffffff !important; font-weight: 700; }
+    .cell-hi-pe-oi { background: #CCFFE5 !important; color: #0f172a !important; font-weight: 600; }
+    .cell-max-cyan { background: #00FFFF !important; color: #0f172a !important; font-weight: 700; }
+    .cell-time { background: #C6E0B4; color: #0f172a; font-weight: 700; }
+    .cell-bull { background: #006600 !important; color: #ffffff !important; font-weight: 700; }
+    .cell-bear { background: #CC0000 !important; color: #ffffff !important; font-weight: 700; }
+    .cell-mild-buy { background: #CCFFE5 !important; color: #0f172a !important; font-weight: 700; }
+    .cell-mild-sell { background: #FFCCE5 !important; color: #0f172a !important; font-weight: 700; }
+    .cell-neutral { background: #FFC000 !important; color: #0f172a !important; font-weight: 700; }
+
+    .sig-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-top: 4px; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .empty { padding: 40px; text-align: center; color: var(--muted); }
-    @media (max-width: 640px) { .charts { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -62,7 +86,7 @@
     <div class="topbar">
       <div class="title-block">
         <h1>PCR Command Center</h1>
-        <div class="sub">Last Updated: 15 Dec 2026, 10:28 IST &bull; Auto-refreshes every 5 min</div>
+        <div class="sub">Last Updated: 15 Dec 2026, 10:40 IST &bull; Auto-refreshes every 5 min</div>
       </div>
       <div class="pill">🔥 NIFTY Trading Day Focus (Tuesday)</div>
     </div>
@@ -83,20 +107,22 @@
       if (v === null || v === undefined || v === "") return "—";
       return Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    function sigClass(sig) {
-      if (!sig) return "sig-neutral";
-      if (sig.includes("BUY")) return "sig-buy";
-      if (sig.includes("SELL")) return "sig-sell";
-      return "sig-neutral";
+    function fmtCr(v) {
+      if (v === null || v === undefined || v === "") return "0.00 Cr";
+      return (Number(v) / 1e7).toFixed(2) + " Cr";
+    }
+    function sigCellClass(sig) {
+      if (sig === "STRONG BUY") return "cell-bull";
+      if (sig === "MILD BUY") return "cell-mild-buy";
+      if (sig === "NEUTRAL") return "cell-neutral";
+      if (sig === "MILD SELL") return "cell-mild-sell";
+      return "cell-bear";
     }
 
     function renderTabs() {
       const indices = Object.keys(STORE.indices || {});
       const tabsEl = document.getElementById("tabs");
-      if (!indices.length) {
-        tabsEl.innerHTML = "";
-        return;
-      }
+      if (!indices.length) { tabsEl.innerHTML = ""; return; }
       if (!indices.includes(activeIndex)) activeIndex = indices[0];
       tabsEl.innerHTML = indices.map(idx => `
         <button class="tab-btn ${idx === activeIndex ? 'active' : ''}" onclick="selectTab('${idx}')">
@@ -122,7 +148,27 @@
       const hist = bucket.history || [];
       const strikes = lat.strikes || [];
 
+      // Compute Excel-style maxima once
+      const maxCeOi = Math.max(0, ...strikes.map(s => s.ce_oi || 0));
+      const maxCeChg = Math.max(0, ...strikes.map(s => s.ce_chg_oi || 0));
+      const maxCePct = Math.max(0, ...strikes.map(s => s.ce_oi_pct || 0));
+      const maxPeOi = Math.max(0, ...strikes.map(s => s.pe_oi || 0));
+      const maxPeChg = Math.max(0, ...strikes.map(s => s.pe_chg_oi || 0));
+      const maxPePct = Math.max(0, ...strikes.map(s => s.pe_oi_pct || 0));
+
+      function ceOiCls(v) {
+        if (maxCeOi > 0 && v === maxCeOi) return "cell-max-ce-oi";
+        if (maxCeOi > 0 && v / maxCeOi > 0.5) return "cell-hi-ce-oi";
+        return "cell-default";
+      }
+      function peOiCls(v) {
+        if (maxPeOi > 0 && v === maxPeOi) return "cell-max-pe-oi";
+        if (maxPeOi > 0 && v / maxPeOi > 0.5) return "cell-hi-pe-oi";
+        return "cell-default";
+      }
+
       content.innerHTML = `
+        <!-- 1. Summary Row -->
         <div class="kpis">
           <div class="kpi">
             <div class="label">${activeIndex} Spot / ATM</div>
@@ -132,18 +178,18 @@
           <div class="kpi">
             <div class="label">Chg-OI PCR &amp; Signal</div>
             <div class="val">${fmtDec(lat.chg_oi_pcr)}</div>
-            <div><span class="sig ${sigClass(lat.signal)}">${lat.signal}</span></div>
+            <div><span class="sig-pill ${sigCellClass(lat.signal)}">${lat.signal}</span></div>
             <div class="meta">${lat.regime || ""}</div>
           </div>
           <div class="kpi">
             <div class="label">Total-OI PCR</div>
             <div class="val">${fmtDec(lat.total_oi_pcr)}</div>
-            <div class="meta">PE OI: ${fmtNum(lat.pe_total_oi)}</div>
+            <div class="meta">PE OI: ${fmtCr(lat.pe_total_oi)} &bull; CE OI: ${fmtCr(lat.ce_total_oi)}</div>
           </div>
           <div class="kpi">
             <div class="label">Max Pain</div>
             <div class="val">${fmtNum(lat.max_pain)}</div>
-            <div class="meta">Diff Chg OI: <span class="${lat.diff_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(lat.diff_chg_oi)}</span></div>
+            <div class="meta">Diff Chg OI: <span class="${lat.diff_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtCr(lat.diff_chg_oi)}</span></div>
           </div>
           <div class="kpi">
             <div class="label">Support / Resistance</div>
@@ -157,44 +203,35 @@
           </div>
         </div>
 
-        <div class="charts">
-          <div class="card">
-            <h2>Intraday PCR vs Spot Price</h2>
-            <div id="chart-pcr" style="height:340px;"></div>
-          </div>
-          <div class="card">
-            <h2>Strike-wise Open Interest (CE vs PE)</h2>
-            <div id="chart-oi" style="height:340px;"></div>
-          </div>
-        </div>
-
-        <div class="tables">
+        <!-- 2. Intraday PCR History Table & Trend Chart -->
+        <div class="pcr-grid">
           <div class="card">
             <h2>Intraday PCR History (${hist.length} snapshots)</h2>
-            <div class="tbl-wrap">
+            <div class="tbl-wrap" style="max-height:360px;">
               <table>
                 <thead>
                   <tr>
-                    <th>Time</th><th>CE Chg OI</th><th>PE Chg OI</th><th>Diff OI</th>
-                    <th>Chg-OI PCR</th><th>Total-OI PCR</th><th>Signal</th>
-                    <th>Spot</th><th>Max Pain</th><th>Support</th><th>Resistance</th><th>Straddle</th>
+                    <th class="hdr-pcr">Time</th>
+                    <th class="hdr-pcr">CE OI Chg</th>
+                    <th class="hdr-pcr">PE OI Chg</th>
+                    <th class="hdr-pcr">Diff in OI</th>
+                    <th class="hdr-pcr">PCR</th>
+                    <th class="hdr-pcr">Total PCR</th>
+                    <th class="hdr-pcr">SIGNAL</th>
+                    <th class="hdr-pcr">Spot</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${[...hist].reverse().map(h => `
                     <tr>
-                      <td>${h.time}</td>
-                      <td>${fmtNum(h.ce_chg_oi)}</td>
-                      <td>${fmtNum(h.pe_chg_oi)}</td>
-                      <td class="${h.diff_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(h.diff_chg_oi)}</td>
-                      <td>${fmtDec(h.chg_oi_pcr)}</td>
-                      <td>${fmtDec(h.total_oi_pcr)}</td>
-                      <td><span class="sig ${sigClass(h.signal)}">${h.signal}</span></td>
-                      <td>${fmtDec(h.spot_price)}</td>
-                      <td>${fmtNum(h.max_pain)}</td>
-                      <td class="pos">${fmtNum(h.support_strike)}</td>
-                      <td class="neg">${fmtNum(h.resistance_strike)}</td>
-                      <td>${fmtDec(h.atm_straddle)}</td>
+                      <td class="cell-time">${h.time}</td>
+                      <td class="cell-default">${fmtNum(h.ce_chg_oi)}</td>
+                      <td class="cell-default">${fmtNum(h.pe_chg_oi)}</td>
+                      <td class="${h.diff_chg_oi > 0 ? 'cell-bull' : 'cell-bear'}">${fmtNum(h.diff_chg_oi)}</td>
+                      <td class="${h.chg_oi_pcr >= 1 ? 'cell-bull' : 'cell-bear'}">${fmtDec(h.chg_oi_pcr)}</td>
+                      <td class="cell-default">${fmtDec(h.total_oi_pcr)}</td>
+                      <td class="${sigCellClass(h.signal)}">${h.signal}</td>
+                      <td class="cell-default">${fmtDec(h.spot_price)}</td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -203,28 +240,77 @@
           </div>
 
           <div class="card">
-            <h2>Option Chain OI Around ATM (${fmtNum(lat.atm_strike)})</h2>
+            <h2>Intraday PCR Trend</h2>
+            <div id="chart-pcr-trend" style="height:360px;"></div>
+          </div>
+        </div>
+
+        <!-- 3. Strike-wise Open Interest (CE vs PE) in Crores -->
+        <div class="card">
+          <h2>Strike-wise Open Interest (CE vs PE — in Crores)</h2>
+          <div id="chart-oi" style="height:380px;"></div>
+        </div>
+
+        <!-- 4. Excel-Style Highlighted Option Chain OI Table -->
+        <div class="card">
+          <h2>
+            <span>Option Chain OI Around ATM (${fmtNum(lat.atm_strike)})</span>
+            <span class="legend-inline">
+              <span><span class="swatch" style="background:#2E75A5"></span>ATM</span>
+              <span><span class="swatch" style="background:#CC0000"></span>Max CE OI</span>
+              <span><span class="swatch" style="background:#FFCCE5"></span>&gt;50% CE OI</span>
+              <span><span class="swatch" style="background:#006600"></span>Max PE OI</span>
+              <span><span class="swatch" style="background:#CCFFE5"></span>&gt;50% PE OI</span>
+              <span><span class="swatch" style="background:#00FFFF"></span>Max Chg OI / Add %</span>
+            </span>
+          </h2>
+          <div class="oi-split">
+            <!-- CALLS (CE) Table -->
             <div class="tbl-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Strike</th>
-                    <th>CE LTP</th><th>CE OI</th><th>CE Chg OI</th><th>CE OI %</th>
-                    <th>PE LTP</th><th>PE OI</th><th>PE Chg OI</th><th>PE OI %</th>
+                    <th class="hdr-ce">Strike Price</th>
+                    <th class="hdr-ce">LTP</th>
+                    <th class="hdr-ce">Open Interest</th>
+                    <th class="hdr-ce">Change in OI</th>
+                    <th class="hdr-ce">OI Add %Age</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${strikes.map(s => `
-                    <tr class="${s.strike === lat.atm_strike ? 'atm-row' : ''}">
-                      <td>${fmtNum(s.strike)}</td>
-                      <td>${fmtDec(s.ce_ltp)}</td>
-                      <td>${fmtNum(s.ce_oi)}</td>
-                      <td class="${s.ce_chg_oi >= 0 ? 'neg' : 'pos'}">${fmtNum(s.ce_chg_oi)}</td>
-                      <td>${fmtDec(s.ce_oi_pct)}%</td>
-                      <td>${fmtDec(s.pe_ltp)}</td>
-                      <td>${fmtNum(s.pe_oi)}</td>
-                      <td class="${s.pe_chg_oi >= 0 ? 'pos' : 'neg'}">${fmtNum(s.pe_chg_oi)}</td>
-                      <td>${fmtDec(s.pe_oi_pct)}%</td>
+                    <tr>
+                      <td class="${s.strike === lat.atm_strike ? 'cell-atm' : 'cell-ce-strike'}">${fmtNum(s.strike)}</td>
+                      <td class="cell-default">${fmtDec(s.ce_ltp)}</td>
+                      <td class="${ceOiCls(s.ce_oi)}">${fmtNum(s.ce_oi)}</td>
+                      <td class="${(maxCeChg > 0 && s.ce_chg_oi === maxCeChg) ? 'cell-max-cyan' : 'cell-default'}">${fmtNum(s.ce_chg_oi)}</td>
+                      <td class="${(maxCePct > 0 && s.ce_oi_pct === maxCePct) ? 'cell-max-cyan' : 'cell-default'}">${fmtDec(s.ce_oi_pct)}%</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PUTS (PE) Table -->
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="hdr-pe">Strike Price</th>
+                    <th class="hdr-pe">LTP</th>
+                    <th class="hdr-pe">Open Interest</th>
+                    <th class="hdr-pe">Change in OI</th>
+                    <th class="hdr-pe">OI Add %Age</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${strikes.map(s => `
+                    <tr>
+                      <td class="${s.strike === lat.atm_strike ? 'cell-atm' : 'cell-pe-strike'}">${fmtNum(s.strike)}</td>
+                      <td class="cell-default">${fmtDec(s.pe_ltp)}</td>
+                      <td class="${peOiCls(s.pe_oi)}">${fmtNum(s.pe_oi)}</td>
+                      <td class="${(maxPeChg > 0 && s.pe_chg_oi === maxPeChg) ? 'cell-max-cyan' : 'cell-default'}">${fmtNum(s.pe_chg_oi)}</td>
+                      <td class="${(maxPePct > 0 && s.pe_oi_pct === maxPePct) ? 'cell-max-cyan' : 'cell-default'}">${fmtDec(s.pe_oi_pct)}%</td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -234,33 +320,84 @@
         </div>
       `;
 
-      // Plot 1: Intraday PCR vs Spot
+      // Chart 1: Clean Intraday PCR Trend (no confusing Spot overlay)
       const times = hist.map(h => h.time);
-      Plotly.newPlot("chart-pcr", [
-        { x: times, y: hist.map(h => h.chg_oi_pcr), name: "Chg-OI PCR", type: "scatter", mode: "lines+markers", line: { color: "#10b981", width: 2.5 } },
-        { x: times, y: hist.map(h => h.total_oi_pcr), name: "Total-OI PCR", type: "scatter", mode: "lines", line: { color: "#38bdf8", width: 2, dash: "dot" } },
-        { x: times, y: hist.map(h => h.spot_price), name: "Spot Price", yaxis: "y2", type: "scatter", mode: "lines+markers", line: { color: "#f59e0b", width: 2 } }
+      Plotly.newPlot("chart-pcr-trend", [
+        {
+          x: times,
+          y: hist.map(h => h.chg_oi_pcr),
+          name: "Chg-OI PCR",
+          type: "scatter",
+          mode: "lines+markers+text",
+          text: hist.map(h => Number(h.chg_oi_pcr).toFixed(2)),
+          textposition: "top center",
+          textfont: { color: "#10b981", size: 11 },
+          line: { color: "#10b981", width: 3 },
+          marker: { size: 8 }
+        },
+        {
+          x: times,
+          y: hist.map(h => h.total_oi_pcr),
+          name: "Total-OI PCR",
+          type: "scatter",
+          mode: "lines+markers",
+          line: { color: "#38bdf8", width: 2, dash: "dot" },
+          marker: { size: 6 }
+        }
       ], {
-        paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#cbd5e1", size: 11 },
-        margin: { t: 10, b: 36, l: 48, r: 58 },
+        paper_bgcolor: "transparent",
+        plot_bgcolor: "transparent",
+        font: { color: "#cbd5e1", size: 11 },
+        margin: { t: 24, b: 36, l: 48, r: 20 },
         legend: { orientation: "h", y: 1.12 },
-        xaxis: { gridcolor: "rgba(148,163,184,0.12)" },
+        xaxis: { title: "Time (IST)", gridcolor: "rgba(148,163,184,0.12)" },
         yaxis: { title: "PCR", gridcolor: "rgba(148,163,184,0.12)" },
-        yaxis2: { title: "Spot", overlaying: "y", side: "right", showgrid: false }
+        shapes: [{
+          type: "line", xref: "paper", x0: 0, x1: 1, y0: 1.0, y1: 1.0,
+          line: { color: "#f59e0b", width: 1.5, dash: "dash" }
+        }],
+        annotations: [{
+          xref: "paper", x: 0.99, y: 1.02, text: "Neutral (1.0)", showarrow: false,
+          xanchor: "right", font: { color: "#f59e0b", size: 10 }
+        }]
       }, { responsive: true, displayModeBar: false });
 
-      // Plot 2: Strike OI distribution (ascending strikes)
+      // Chart 2: Strike-wise OI in Crores with data labels on bars
       const asc = [...strikes].reverse();
+      const ceCr = asc.map(s => +(Number(s.ce_oi || 0) / 1e7).toFixed(2));
+      const peCr = asc.map(s => +(Number(s.pe_oi || 0) / 1e7).toFixed(2));
       Plotly.newPlot("chart-oi", [
-        { x: asc.map(s => s.strike), y: asc.map(s => s.ce_oi), name: "Call OI (Resistance)", type: "bar", marker: { color: "rgba(239, 68, 68, 0.8)" } },
-        { x: asc.map(s => s.strike), y: asc.map(s => s.pe_oi), name: "Put OI (Support)", type: "bar", marker: { color: "rgba(16, 185, 129, 0.8)" } }
+        {
+          x: asc.map(s => String(s.strike)),
+          y: ceCr,
+          name: "Call OI (Resistance)",
+          type: "bar",
+          marker: { color: "#ef4444" },
+          text: ceCr.map(v => v >= 0.05 ? v.toFixed(2) + " Cr" : ""),
+          textposition: "outside",
+          textfont: { color: "#fca5a5", size: 10 },
+          hovertemplate: "Strike %{x}<br>Call OI: %{y:.2f} Cr<extra></extra>"
+        },
+        {
+          x: asc.map(s => String(s.strike)),
+          y: peCr,
+          name: "Put OI (Support)",
+          type: "bar",
+          marker: { color: "#10b981" },
+          text: peCr.map(v => v >= 0.05 ? v.toFixed(2) + " Cr" : ""),
+          textposition: "outside",
+          textfont: { color: "#6ee7b7", size: 10 },
+          hovertemplate: "Strike %{x}<br>Put OI: %{y:.2f} Cr<extra></extra>"
+        }
       ], {
         barmode: "group",
-        paper_bgcolor: "transparent", plot_bgcolor: "transparent", font: { color: "#cbd5e1", size: 11 },
-        margin: { t: 10, b: 36, l: 55, r: 16 },
-        legend: { orientation: "h", y: 1.12 },
-        xaxis: { title: "Strike", gridcolor: "rgba(148,163,184,0.12)" },
-        yaxis: { title: "Open Interest", gridcolor: "rgba(148,163,184,0.12)" }
+        paper_bgcolor: "transparent",
+        plot_bgcolor: "transparent",
+        font: { color: "#cbd5e1", size: 11 },
+        margin: { t: 30, b: 44, l: 58, r: 20 },
+        legend: { orientation: "h", y: 1.1 },
+        xaxis: { title: "Strike Price", type: "category", gridcolor: "rgba(148,163,184,0.12)" },
+        yaxis: { title: "Open Interest (Crores)", ticksuffix: " Cr", gridcolor: "rgba(148,163,184,0.12)" }
       }, { responsive: true, displayModeBar: false });
     }
 
